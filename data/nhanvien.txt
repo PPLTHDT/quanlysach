@@ -14,3 +14,4 @@
 002202000014|Pham Minh Duc|0901234575|duc@example.com|Quan 6, TP.HCM|NV14|Thu kho|18000.0
 002202000015|Le Ngoc Tram|0981234576|tram@example.com|Quan 5, TP.HCM|NV15|Ke toan|14500.0
 1234567|nguyen hehe|039393912|uer|uerrw|vn23|ke toan|1.4E8
+084207000671|Nguyen Tuan Kiet|049262347384|nguyenkiet1566|go vap|KH16|kho|14000.0

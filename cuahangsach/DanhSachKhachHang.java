@@ -233,6 +233,27 @@ public class DanhSachKhachHang {
     {
         return soLuong;
     }
+    public void dsKHmaxtichluy(KhachHang[]dsKH,int soLuong)
+    {
+        for(int i=0;i<soLuong-1;i++)
+        {
+            for(int j=i+1;j<soLuong;j++)
+            {
+                if(dsKH[i].getDiemTichLuy()<dsKH[j].getDiemTichLuy())
+                {
+                    KhachHang kh=dsKH[i];
+                    dsKH[i]=dsKH[j];
+                    dsKH[j]=kh;
+                }
+            }
+        }
+        for(int i=0;i<5;i++)
+        {
+            dsKH[i].hienThiThongTin();
+        }
+
+    }
+    
 
     public void menu()
     {
@@ -245,6 +266,7 @@ public class DanhSachKhachHang {
             System.out.println("4.Xoa khach hang.");
             System.out.println("5.Tim khach hang.");
             System.out.println("6.Thong ke khach hang.");
+            System.out.println("7.Hien thi 5 khach hang diem tich luy lon nhat.");
             System.out.println("0.OUT.");
             chon = Main.docSoNguyen("Lua chon cua ban: ");
             switch (chon) {
@@ -266,6 +288,9 @@ public class DanhSachKhachHang {
                     break;
                 case 6:
                     dskh.thongKe();break;   
+                case 7:
+                    dskh.dsKHmaxtichluy(dsKhachHang, soLuong);
+
                 case 0:return;
             }
         }

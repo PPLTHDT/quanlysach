@@ -375,6 +375,7 @@ public class CuaHangSach {
                 taiKhoanHienTai = null;
             } else if (chon >= 1 && chon <= cho.length) {
                 thucHienChucNang(cho[chon - 1]);
+                ghiDuLieuRaFile();
             } else {
                 System.out.println("Chuc nang khong hop le, vui long chon lai!");
             }

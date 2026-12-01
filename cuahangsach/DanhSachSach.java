@@ -146,24 +146,9 @@ public class DanhSachSach{
             return false;
         }
         s.setTenSach(nhapChuoi("Ten moi cua sach: "));
-        
-        int nam;
-        do {
-            nam = nhapSoNguyen("Nam xuat ban moi: ");
-        } while(nam <= 0);
-        s.setNamXuatBan(nam);
-
-        double gia;
-        do {
-            gia = nhapSoThapPhan("Gia ban moi: ");
-        } while(gia < 0);
-        s.setGiaBan(gia);
-
-        int ton;
-        do {
-            ton = nhapSoNguyen("So luong ton moi: ");
-        } while(ton < 0);
-        s.setSoLuongTon(ton);
+        s.setNamXuatBan(nhapSoNguyen("Nam xuat ban moi: "));
+        s.setGiaBan(nhapSoThapPhan("Gia ban moi: "));
+        s.setSoLuongTon(nhapSoNguyen("So luong ton moi: "));
         return true;
     }
    
@@ -222,7 +207,24 @@ public class DanhSachSach{
     private void nhapMot(){
         String ma = nhapChuoi("Ma sach: ");
         if(timTheoMa(ma) != null){
-            System.out.println("Ma sach da ton tai.");
+            do{
+                System.out.println("Ma da trung ban co chon lai khong:");
+                System.out.println("1.Nhap lai");
+                int chon=nhapSoNguyen("Lua chon cua ban :");
+                if(chon==1)
+                {
+                    String ma1 = nhapChuoi("Ma sach: ");
+                    if(timTheoMa(ma1) != null);
+                    continue;
+
+                }
+                else
+                {
+                    break;
+                }
+
+            }
+            while (true);
             return;
         }
         String ten = nhapChuoi("Ten sach: ");
@@ -242,10 +244,7 @@ public class DanhSachSach{
             }
             dsTacGia[j] = tg;
         }
-        int nam;
-        do {
-            nam = nhapSoNguyen("Nam xuat ban: ");
-        } while(nam <= 0);
+        int nam = nhapSoNguyen("Nam xuat ban: ");
         String matl = nhapChuoi("Ma the loai: ");
         TheLoai tl = (dsTL == null) ? null : dsTL.timTheoMa(matl);
         if(tl == null){
@@ -258,15 +257,8 @@ public class DanhSachSach{
             String diachi = nhapChuoi("Dia chi nha xuat ban: ");
             nxb = layNhaXuatBan(manxb, tennxb, diachi);
         }
-        double gia;
-        do {
-            gia = nhapSoThapPhan("Gia ban: ");
-        } while(gia < 0);
-
-        int ton;
-        do {
-            ton = nhapSoNguyen("So luong ton: ");
-        } while(ton < 0);
+        double gia = nhapSoThapPhan("Gia ban: ");
+        int ton = nhapSoNguyen("So luong ton: ");
         if(!them(new Sach(ma, ten, dsTacGia, nam, tl, nxb, gia, ton))){
             System.out.println("Them bi loi.");
         }
